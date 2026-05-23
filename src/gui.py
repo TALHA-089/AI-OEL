@@ -102,6 +102,8 @@ class AgriTechGUI:
 
     def render_plots(self, current_input, current_cluster, predicted_yield):
         """Renders diagnostic Matplotlib graphs inside the Tkinter GUI."""
+        import os
+        os.makedirs('results', exist_ok=True) # Ensure folder exists
         
         # Clear old plots from Tkinter and flush Matplotlib ghosts to FIX MEMORY LEAK
         for widget in self.viz_frame.winfo_children():
@@ -111,6 +113,7 @@ class AgriTechGUI:
         # Plot 1: DT Feature Importance
         cols = ['N', 'P', 'K', 'temp', 'humidity', 'pH', 'rainfall']
         fig1 = utils.create_feature_importance_plot(self.dt_model, cols)
+        fig1.savefig('results/feature_importance.png', bbox_inches='tight') # <-- ADD THIS
         canvas1 = FigureCanvasTkAgg(fig1, master=self.viz_frame)
         canvas1.get_tk_widget().pack(side="left", fill="both", expand=True)
         
@@ -119,6 +122,7 @@ class AgriTechGUI:
         simulated_data = current_input + np.random.normal(0, 1, (50, 7))
         simulated_clusters = self.kmeans_model.predict(simulated_data)
         fig2 = utils.create_cluster_plot(simulated_data, simulated_clusters)
+        fig2.savefig('results/soil_clusters.png', bbox_inches='tight') # <-- ADD THIS
         canvas2 = FigureCanvasTkAgg(fig2, master=self.viz_frame)
         canvas2.get_tk_widget().pack(side="left", fill="both", expand=True)
 
@@ -126,6 +130,7 @@ class AgriTechGUI:
         y_true_sim = np.random.normal(predicted_yield, 5000, 100)
         y_pred_sim = y_true_sim + np.random.normal(0, 1000, 100)
         fig3 = utils.create_residual_plot(y_true_sim, y_pred_sim)
+        fig3.savefig('results/yield_residuals.png', bbox_inches='tight') # <-- ADD THIS
         canvas3 = FigureCanvasTkAgg(fig3, master=self.viz_frame)
         canvas3.get_tk_widget().pack(side="left", fill="both", expand=True)
 
