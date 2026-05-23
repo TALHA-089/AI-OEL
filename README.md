@@ -20,4 +20,4 @@ The pipeline adheres to a strict separation of concerns:
 1. **Clone the repository:**
    ```bash
    git clone [https://github.com/TALHA-089/AI-OEL.git](https://github.com/TALHA-089/AI-OEL.git)
-   cd repository
+   cd AI-OEL
